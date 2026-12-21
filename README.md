@@ -1,34 +1,17 @@
-# MBANI Academy — Product Showcase
+# Merveille Okouya Mbani — Portfolio
 
-MBANI Academy is an offline-first learning studio for Data Science, Data Analytics, and AI. This public repository is a visual sample of the product, built from selected app screenshots.
+Public employment portfolio for early-career operations and technology opportunities. The root `index.html` is a responsive static site designed for GitHub Pages.
 
-It is a showcase, not the application source. It contains no backend, database, deployment configuration, credentials, or learner records. Progress and course counts visible in the screenshots are demonstration state.
+The story centers on finding practical problems, using AI to help build solutions, and reviewing and verifying the result. It includes selected work, desktop screenshots of MBANI Academy, and the experience details supplied by Merveille.
 
-## Learning dashboard
+## Privacy and product status
 
-![MBANI Academy dashboard with course cards and learning progress](screenshots/dashboard.png)
+- The full MBANI Academy repository is private. This repository contains only a static portfolio and selected, cropped desktop product screenshots.
+- The Academy’s mobile version is currently available through sideload only. The portfolio website itself is responsive.
+- The Academy is presented as a developed prototype; its curriculum map is broader than the lesson content completed so far.
+- The CSV example uses fictional inventory data.
+- No backend, database, private endpoint, credentials, learner records, or application source is included.
 
-## Courses
+## Publish with GitHub Pages
 
-![Data Science, Data Analytics, and AI Masterclass course cards](screenshots/courses.png)
-
-## Project workspace
-
-![Project workspace showing guided and independent projects](screenshots/project-workspace.png)
-
-## Certificates
-
-![Certificate progress for the three Academy learning paths](screenshots/certificates.png)
-
-## Learning library
-
-![Written AI learning library inside the MBANI Learning Studio](screenshots/learning-library.png)
-
-## What the product brings together
-
-- Three learning paths: Data Science, Data Analytics, and AI Masterclass
-- Lessons, practice, projects, progress, and course certificates
-- An offline-first local learning experience
-- A consistent MBANI Learning Studio interface
-
-These images are a product showcase. They do not provide access to the private application or its services.
+In repository **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. GitHub Pages serves the static site from `index.html`.
