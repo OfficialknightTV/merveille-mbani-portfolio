@@ -1,17 +1,25 @@
 # Merveille Okouya Mbani — Portfolio
 
-Public employment portfolio for early-career operations and technology opportunities. The root `index.html` is a responsive static site designed for GitHub Pages.
+A responsive employment portfolio for early-career operations and technology roles. It brings together Merveille’s CV, project work, an interactive Verification Lab, and the MBANI Academy learning experience.
 
-The story centers on finding practical problems, using AI to help build solutions, and reviewing and verifying the result. It includes selected work, desktop screenshots of MBANI Academy, and the experience details supplied by Merveille.
+## Portfolio contents
 
-## Privacy and product status
+- Professional profile and CV download
+- MBANI Academy desktop screens and learning-product case study
+- Verification Lab: SQL join reasoning, CSV cleanup and reconciliation, and an operations log
+- Experience at Greenview College and Muhammad’s Curtain
+- Links to Kaggle, GitHub, and the MBANI Systems site
 
-- The full MBANI Academy repository is private. This repository contains only a static portfolio and selected, cropped desktop product screenshots.
-- The Academy’s mobile version is currently available through sideload only. The portfolio website itself is responsive.
-- The Academy is presented as a developed prototype; its curriculum map is broader than the lesson content completed so far.
-- The CSV example uses fictional inventory data.
-- No backend, database, private endpoint, credentials, learner records, or application source is included.
+## Privacy and project status
 
-## Publish with GitHub Pages
+The portfolio presents selected project summaries and demonstrations. It does not include the private Academy source or learner records. The Academy is a developed prototype, and its curriculum map is broader than the lesson content completed so far. The mobile Academy version is available by sideload only. CSV examples are fictional.
 
-In repository **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. GitHub Pages serves the static site from `index.html`.
+## Development
+
+```sh
+npm install
+npm run dev
+npm run build
+```
+
+GitHub Pages deploys the Vite build from `dist` through GitHub Actions.
