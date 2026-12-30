@@ -233,10 +233,47 @@ def clean_and_route(rows):
             clean.append((idx, sku, "Normalized & ready for import"))
     return clean, review, duplicates`;
 
+interface LightboxItem {
+  src: string;
+  alt: string;
+  title: string;
+  desc: string;
+}
+
+const WEBSITE_GALLERY: LightboxItem[] = [
+  {
+    src: './assets/aistudio/image_4d7b1398.png',
+    alt: 'Maison Sillage dark luxury perfume website hero showing Noir Obsidienne and La Nuit Arctique bottles',
+    title: 'Maison Sillage — Perfume Storefront',
+    desc: 'Editorial fragrance site with custom-created bottle imagery',
+  },
+  {
+    src: './assets/aistudio/image_025ce216.png',
+    alt: 'Kiln & Loom architectural beds storefront landing page with USD/ZAR currency switch and featured beds',
+    title: 'Kiln & Loom — Storefront Homepage (1/3)',
+    desc: 'Architectural beds, sofas & bedding landing page with USD/ZAR switch',
+  },
+  {
+    src: './assets/aistudio/image_44389b2a.png',
+    alt: 'Kiln & Loom Kyoto Mortise Joinery Bed configurator modal with finish, size, and build options',
+    title: 'Kiln & Loom — Bed Configurator (2/3)',
+    desc: 'Same website: interactive Kyoto Mortise Joinery Bed option configurator',
+  },
+  {
+    src: './assets/aistudio/image_47eb1a7b.png',
+    alt: 'Kiln & Loom 3D Room Visualizer showing the Modern Countryside bedroom scene with rotation, finish, and bundle controls',
+    title: 'Kiln & Loom — 3D Room Visualizer (3/3)',
+    desc: 'Same website: interactive 3D room staging with finishes, rotation, walkway check & bundle checkout',
+  },
+];
+
 const EMAIL_ADDRESS = 'muhammadokouya@gmail.com';
 const STORAGE_MOTION = 'mbani.motion.v1';
 
 let activeSlide = 0;
+let activeKilnScreen = 0;
+let lightboxMode: 'academy' | 'websites' = 'academy';
+let lightboxWebIndex = 0;
 let isPlaying = false;
 let playTimer: number | null = null;
 let currentRoute: RouteView = 'landing';
@@ -412,24 +449,79 @@ function setPlaying(next: boolean): void {
 
 /* Lightbox */
 function syncLightbox(): void {
-  const s = SLIDES[activeSlide];
+  const list: LightboxItem[] = lightboxMode === 'websites' ? WEBSITE_GALLERY : SLIDES;
+  const idx = lightboxMode === 'websites' ? lightboxWebIndex : activeSlide;
+  const item = list[idx];
   const img = document.getElementById('lightboxImg') as HTMLImageElement | null;
   const title = document.getElementById('lightboxTitle');
   const counter = document.getElementById('lightboxCounter');
-  if (img) {
-    img.src = s.src;
-    img.alt = s.alt;
+  if (img && item) {
+    img.src = item.src;
+    img.alt = item.alt;
   }
-  if (title) title.textContent = `${s.title} — ${s.desc}`;
-  if (counter) counter.textContent = `${activeSlide + 1} / ${SLIDES.length}`;
+  if (title && item) title.textContent = `${item.title} — ${item.desc}`;
+  if (counter) counter.textContent = `${idx + 1} / ${list.length}`;
 }
 
 function openLightbox(index?: number): void {
+  lightboxMode = 'academy';
   if (typeof index === 'number') activeSlide = index;
   stopTour();
   syncLightbox();
   document.getElementById('lightbox')?.classList.add('is-open');
   document.body.classList.add('modal-open');
+}
+
+function openWebsiteLightbox(index: number): void {
+  lightboxMode = 'websites';
+  lightboxWebIndex = ((index % WEBSITE_GALLERY.length) + WEBSITE_GALLERY.length) % WEBSITE_GALLERY.length;
+  stopTour();
+  syncLightbox();
+  document.getElementById('lightbox')?.classList.add('is-open');
+  document.body.classList.add('modal-open');
+}
+
+function stepLightbox(delta: number): void {
+  if (lightboxMode === 'websites') {
+    lightboxWebIndex = (lightboxWebIndex + delta + WEBSITE_GALLERY.length) % WEBSITE_GALLERY.length;
+    syncLightbox();
+  } else {
+    showSlide(activeSlide + delta);
+  }
+}
+
+function setKilnScreen(screenIdx: number): void {
+  activeKilnScreen = Math.max(0, Math.min(2, screenIdx));
+  const item = WEBSITE_GALLERY[activeKilnScreen + 1];
+  const img = document.getElementById('kilnActiveImg') as HTMLImageElement | null;
+  const caption = document.getElementById('kilnCaption');
+  const shotBtn = document.getElementById('kilnMainShotBtn');
+  const zoomBtn = document.getElementById('kilnZoomBtn');
+  const footerZoomBtn = document.getElementById('kilnFooterZoomBtn');
+
+  const captions = [
+    'Storefront homepage with featured bed cards, USD/ZAR currency switch, and 3D Room Studio entry',
+    'Same website — Kyoto Mortise Joinery Bed configurator with finish, dimensions, build options, and live pricing',
+    'Same website — 3D room visualizer with item rotation, finish swatches, walkway clearance, and Buy Entire Room bundle',
+  ];
+
+  if (img && item) {
+    img.src = item.src;
+    img.alt = item.alt;
+  }
+  if (caption) {
+    caption.textContent = captions[activeKilnScreen];
+  }
+  const galleryIdx = String(activeKilnScreen + 1);
+  if (shotBtn) shotBtn.dataset.webLightbox = galleryIdx;
+  if (zoomBtn) zoomBtn.dataset.webLightbox = galleryIdx;
+  if (footerZoomBtn) footerZoomBtn.dataset.webLightbox = galleryIdx;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-kiln-screen]').forEach((btn) => {
+    const active = Number(btn.dataset.kilnScreen) === activeKilnScreen;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
 }
 
 function closeLightbox(): void {
@@ -1188,12 +1280,24 @@ function init(): void {
     });
   });
 
+  // Website builds (Kiln & Loom screen switcher + website lightbox triggers)
+  document.querySelectorAll<HTMLButtonElement>('[data-kiln-screen]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setKilnScreen(Number(btn.dataset.kilnScreen || 0));
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-web-lightbox]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openWebsiteLightbox(Number(btn.dataset.webLightbox || 0));
+    });
+  });
+
   // Lightbox
   document.getElementById('openLightboxBtn')?.addEventListener('click', () => openLightbox());
   document.getElementById('captionZoomBtn')?.addEventListener('click', () => openLightbox());
   document.getElementById('closeLightboxBtn')?.addEventListener('click', closeLightbox);
-  document.getElementById('lightboxPrevBtn')?.addEventListener('click', () => showSlide(activeSlide - 1));
-  document.getElementById('lightboxNextBtn')?.addEventListener('click', () => showSlide(activeSlide + 1));
+  document.getElementById('lightboxPrevBtn')?.addEventListener('click', () => stepLightbox(-1));
+  document.getElementById('lightboxNextBtn')?.addEventListener('click', () => stepLightbox(1));
   document.getElementById('lightbox')?.addEventListener('click', (e) => {
     if (e.target === e.currentTarget) closeLightbox();
   });
@@ -1205,9 +1309,9 @@ function init(): void {
       mobileNav?.classList.remove('is-open');
       mobileMenuBtn?.setAttribute('aria-expanded', 'false');
     } else if (lbOpen && e.key === 'ArrowLeft') {
-      showSlide(activeSlide - 1);
+      stepLightbox(-1);
     } else if (lbOpen && e.key === 'ArrowRight') {
-      showSlide(activeSlide + 1);
+      stepLightbox(1);
     }
   });
 
