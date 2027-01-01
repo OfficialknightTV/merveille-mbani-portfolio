@@ -242,10 +242,22 @@ interface LightboxItem {
 
 const WEBSITE_GALLERY: LightboxItem[] = [
   {
-    src: './assets/aistudio/image_4d7b1398.png',
-    alt: 'Maison Sillage dark luxury perfume website hero showing Noir Obsidienne and La Nuit Arctique bottles',
-    title: 'Maison Sillage — Perfume Storefront',
-    desc: 'Editorial fragrance site with custom-created bottle imagery',
+    src: './portfolio-assets/screenshots/maison-sillage.png',
+    alt: 'Maison Sillage live perfume website hero showing Noir Obsidienne and La Nuit Arctique bottles',
+    title: 'Maison Sillage — Storefront Hero (1/3)',
+    desc: 'Live capture of the deployed editorial fragrance storefront hero',
+  },
+  {
+    src: './portfolio-assets/screenshots/maison-sillage-offer.png',
+    alt: 'Maison Sillage signature duo offer with USD/ZAR currency toggle, olfactory notes, size selectors, and Add Both bundle button',
+    title: 'Maison Sillage — Duo Offer & Sizes (2/3)',
+    desc: 'Same website: signature pair offer with USD/ZAR toggle, scent notes, bottle sizes & bundle pricing',
+  },
+  {
+    src: './portfolio-assets/screenshots/maison-sillage-collection.png',
+    alt: 'Maison Sillage filterable perfume collection grid with category filters and note search bar',
+    title: 'Maison Sillage — Collection & Search (3/3)',
+    desc: 'Same website: complete fragrance catalogue with scent-family filters and live note search',
   },
   {
     src: './assets/aistudio/image_025ce216.png',
@@ -271,6 +283,7 @@ const EMAIL_ADDRESS = 'muhammadokouya@gmail.com';
 const STORAGE_MOTION = 'mbani.motion.v1';
 
 let activeSlide = 0;
+let activeMaisonScreen = 0;
 let activeKilnScreen = 0;
 let lightboxMode: 'academy' | 'websites' = 'academy';
 let lightboxWebIndex = 0;
@@ -490,9 +503,43 @@ function stepLightbox(delta: number): void {
   }
 }
 
+function setMaisonScreen(screenIdx: number): void {
+  activeMaisonScreen = Math.max(0, Math.min(2, screenIdx));
+  const item = WEBSITE_GALLERY[activeMaisonScreen];
+  const img = document.getElementById('maisonActiveImg') as HTMLImageElement | null;
+  const caption = document.getElementById('maisonCaption');
+  const shotBtn = document.getElementById('maisonMainShotBtn');
+  const zoomBtn = document.getElementById('maisonZoomBtn');
+  const footerZoomBtn = document.getElementById('maisonFooterZoomBtn');
+
+  const captions = [
+    'Live hero capture featuring Noir Obsidienne and La Nuit Arctique with editorial navigation',
+    'Same website — signature duo offer with USD/ZAR toggle, olfactory notes, bottle sizes, and Add Both bundle',
+    'Same website — filterable fragrance catalogue by scent family with live note search and wishlist controls',
+  ];
+
+  if (img && item) {
+    img.src = item.src;
+    img.alt = item.alt;
+  }
+  if (caption) {
+    caption.textContent = captions[activeMaisonScreen];
+  }
+  const galleryIdx = String(activeMaisonScreen);
+  if (shotBtn) shotBtn.dataset.webLightbox = galleryIdx;
+  if (zoomBtn) zoomBtn.dataset.webLightbox = galleryIdx;
+  if (footerZoomBtn) footerZoomBtn.dataset.webLightbox = galleryIdx;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-maison-screen]').forEach((btn) => {
+    const active = Number(btn.dataset.maisonScreen) === activeMaisonScreen;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+}
+
 function setKilnScreen(screenIdx: number): void {
   activeKilnScreen = Math.max(0, Math.min(2, screenIdx));
-  const item = WEBSITE_GALLERY[activeKilnScreen + 1];
+  const item = WEBSITE_GALLERY[activeKilnScreen + 3];
   const img = document.getElementById('kilnActiveImg') as HTMLImageElement | null;
   const caption = document.getElementById('kilnCaption');
   const shotBtn = document.getElementById('kilnMainShotBtn');
@@ -512,7 +559,7 @@ function setKilnScreen(screenIdx: number): void {
   if (caption) {
     caption.textContent = captions[activeKilnScreen];
   }
-  const galleryIdx = String(activeKilnScreen + 1);
+  const galleryIdx = String(activeKilnScreen + 3);
   if (shotBtn) shotBtn.dataset.webLightbox = galleryIdx;
   if (zoomBtn) zoomBtn.dataset.webLightbox = galleryIdx;
   if (footerZoomBtn) footerZoomBtn.dataset.webLightbox = galleryIdx;
@@ -541,6 +588,8 @@ function updateStoryProgress(stepNum: number): void {
   if (meta) meta.textContent = `Step ${clamped} of 4`;
 }
 
+const ACADEMY_LANDING_URL = 'https://officialknighttv.github.io/Mbani-academy-landing-page/';
+
 /* Render Academy Studio App Shell (#academy/...) */
 function renderAcademy(): void {
   const container = document.getElementById('academyMain');
@@ -556,16 +605,22 @@ function renderAcademy(): void {
   container.innerHTML = `
     <header class="app-head">
       <div>
-        <p class="kicker" style="margin-bottom:8px;">MBANI Academy Learning Studio · Developed prototype</p>
+        <p class="kicker" style="margin-bottom:8px;">MBANI Academy Learning Studio · Upgraded production release</p>
         <h1>${slide.title}</h1>
         <p>${slide.notes}</p>
       </div>
       <div class="band-head-actions">
-        <button class="btn btn-secondary btn-sm" type="button" id="academyZoomBtn">Open full size ↗</button>
         <a
           class="btn btn-primary btn-sm"
+          href="${ACADEMY_LANDING_URL}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Visit landing page ↗</a>
+        <button class="btn btn-secondary btn-sm" type="button" id="academyZoomBtn">Open full size ↗</button>
+        <a
+          class="btn btn-secondary btn-sm"
           href="mailto:${EMAIL_ADDRESS}?subject=Access%20request%3A%20MBANI%20Academy%20Studio%20repository&amp;body=Hi%20Merveille%2C%0A%0AI%20would%20like%20to%20request%20access%20to%20the%20private%20MBANI%20Academy%20Learning%20Studio%20repository.%0A%0AName%2FOrganisation%3A%20"
-        >Private repo · Request access ↗</a>
+        >Request repo access ↗</a>
       </div>
     </header>
 
@@ -578,7 +633,7 @@ function renderAcademy(): void {
           <strong>${slide.title}</strong>
           <span>${slide.desc}</span>
         </div>
-        <span style="font-family:var(--font-mono);font-size:11px;color:var(--dim);">1920 × 1002 desktop capture</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--dim);">Live site capture</span>
       </div>
     </section>
 
@@ -595,7 +650,9 @@ function renderAcademy(): void {
     </div>
 
     <p class="availability" style="margin-top:0;">
-      Desktop prototype · offline-first architecture; mobile build in internal testing. The source
+      Access MBANI Academy through its
+      <a href="${ACADEMY_LANDING_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:underline;text-underline-offset:3px;">official landing page ↗</a>.
+      Upgraded with cloud sync and offline support; mobile build in internal testing. The source
       repository is private — email
       <a href="mailto:${EMAIL_ADDRESS}?subject=Access%20request%3A%20MBANI%20Academy%20Studio%20repository" style="color:var(--text);text-decoration:underline;text-underline-offset:3px;">${EMAIL_ADDRESS}</a>
       to request access. My role: frame the learning and product needs, orchestrate AI-assisted
@@ -1280,7 +1337,12 @@ function init(): void {
     });
   });
 
-  // Website builds (Kiln & Loom screen switcher + website lightbox triggers)
+  // Website builds (Maison Sillage & Kiln & Loom screen switchers + website lightbox triggers)
+  document.querySelectorAll<HTMLButtonElement>('[data-maison-screen]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setMaisonScreen(Number(btn.dataset.maisonScreen || 0));
+    });
+  });
   document.querySelectorAll<HTMLButtonElement>('[data-kiln-screen]').forEach((btn) => {
     btn.addEventListener('click', () => {
       setKilnScreen(Number(btn.dataset.kilnScreen || 0));

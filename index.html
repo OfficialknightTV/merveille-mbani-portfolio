@@ -368,7 +368,15 @@
               </p>
             </div>
             <div class="band-head-actions">
-              <a class="btn btn-primary btn-sm" href="#academy/dashboard">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://officialknighttv.github.io/Mbani-academy-landing-page/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit landing page ↗
+              </a>
+              <a class="btn btn-secondary btn-sm" href="#academy/dashboard">
                 Open workspace
                 <svg class="icon icon--sm"><use href="#i-arrow" /></svg>
               </a>
@@ -461,8 +469,9 @@
           </div>
 
           <div class="fineprint-row">
-            <span>Desktop release shown; mobile build in internal testing.</span>
+            <span>Access MBANI Academy through its official landing page. Mobile build in internal testing.</span>
             <div class="inline-links">
+              <a href="https://officialknighttv.github.io/Mbani-academy-landing-page/" target="_blank" rel="noopener noreferrer">Academy landing page ↗</a>
               <a href="https://github.com/OfficialknightTV/merveille-mbani-portfolio" target="_blank" rel="noopener">Portfolio repository ↗</a>
               <a href="https://github.com/OfficialknightTV" target="_blank" rel="noopener">GitHub profile ↗</a>
             </div>
@@ -497,47 +506,99 @@
                   <span class="web-build-idx">01</span>
                   <strong>Maison Sillage — Luxury Perfume Storefront</strong>
                 </div>
-                <span class="web-build-meta">1 screen · Custom imagery created by me</span>
+                <span class="web-build-meta">Live site · 3 screens</span>
               </div>
 
               <div class="web-build-body">
                 <div class="web-build-media">
                   <button
-                    class="web-shot-btn"
+                    class="web-shot-btn web-shot-btn--maison"
                     type="button"
+                    id="maisonMainShotBtn"
                     data-web-lightbox="0"
                     aria-label="Open Maison Sillage perfume website screenshot full size"
                   >
                     <img
-                      src="./assets/aistudio/image_4d7b1398.png"
-                      alt="Maison Sillage dark luxury perfume website hero showing Noir Obsidienne and La Nuit Arctique bottles"
+                      id="maisonActiveImg"
+                      src="./portfolio-assets/screenshots/maison-sillage.png"
+                      alt="Maison Sillage live perfume website hero showing Noir Obsidienne and La Nuit Arctique bottles"
                     />
                   </button>
+
+                  <div class="web-thumbs" role="tablist" aria-label="Maison Sillage website screens">
+                    <button
+                      class="web-thumb-btn web-thumb-btn--maison is-active"
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      data-maison-screen="0"
+                    >
+                      <img
+                        src="./portfolio-assets/screenshots/maison-sillage.png"
+                        alt="Maison Sillage hero storefront thumbnail"
+                      />
+                      <span>01 · Storefront hero</span>
+                    </button>
+                    <button
+                      class="web-thumb-btn web-thumb-btn--maison"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-maison-screen="1"
+                    >
+                      <img
+                        src="./portfolio-assets/screenshots/maison-sillage-offer.png"
+                        alt="Maison Sillage signature duo offer with USD/ZAR switch and size selectors thumbnail"
+                      />
+                      <span>02 · Duo offer &amp; sizes</span>
+                    </button>
+                    <button
+                      class="web-thumb-btn web-thumb-btn--maison"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-maison-screen="2"
+                    >
+                      <img
+                        src="./portfolio-assets/screenshots/maison-sillage-collection.png"
+                        alt="Maison Sillage filterable perfume collection and search bar thumbnail"
+                      />
+                      <span>03 · Collection &amp; search</span>
+                    </button>
+                  </div>
+
                   <div class="web-media-foot">
-                    <span class="web-media-caption">Editorial storefront hero featuring custom-made fragrance bottle imagery</span>
-                    <button class="text-action" type="button" data-web-lightbox="0">Open full size ↗</button>
+                    <span class="web-media-caption" id="maisonCaption">Live hero capture featuring Noir Obsidienne and La Nuit Arctique with editorial navigation</span>
+                    <button class="text-action" type="button" id="maisonZoomBtn" data-web-lightbox="0">Open full size ↗</button>
                   </div>
                 </div>
 
                 <div class="web-build-info">
                   <div>
-                    <p class="web-build-type">Fragrance &amp; luxury e-commerce concept</p>
+                    <p class="web-build-type">Fragrance &amp; luxury e-commerce site</p>
                     <h3>Maison Sillage</h3>
                     <p class="web-build-desc">
-                      A dark, atmospheric perfume website pairing custom-created product imagery for
-                      <em>Noir Obsidienne</em> and <em>La Nuit Arctique</em> with clear navigation
-                      for collections, featured offers, brand journal, and shopping bag access.
+                      Three views of the live perfume website: a dark editorial hero for
+                      <em>Noir Obsidienne</em> and <em>La Nuit Arctique</em>, a signature duo offer
+                      with currency switching and size selectors, and a searchable collection grid.
                     </p>
                     <ul class="web-build-features">
                       <li>Custom-created hero bottle visuals &amp; dark editorial art direction</li>
-                      <li>Structured navigation: Signature Pair, Offer, Featured, Collection &amp; Journal</li>
-                      <li>Storefront bag counter and guided story discovery call-to-action</li>
+                      <li>Duo bundle offer with USD / ZAR toggle, olfactory notes &amp; size selectors</li>
+                      <li>Filterable fragrance catalogue by scent family with live note search &amp; bag counter</li>
                     </ul>
                   </div>
 
                   <div class="web-build-actions">
-                    <span class="web-build-meta">Brand landing &amp; storefront</span>
-                    <button class="text-action" type="button" data-web-lightbox="0">View screenshot ↗</button>
+                    <a
+                      class="btn btn-primary btn-sm"
+                      href="https://perfume-template.muhammadokouya.workers.dev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visit live site ↗
+                    </a>
+                    <button class="text-action" type="button" id="maisonFooterZoomBtn" data-web-lightbox="0">View screens ↗</button>
                   </div>
                 </div>
               </div>
@@ -550,7 +611,7 @@
                   <span class="web-build-idx">02</span>
                   <strong>Kiln &amp; Loom — Architectural Beds, Sofas &amp; Bedding</strong>
                 </div>
-                <span class="web-build-meta">3 screens · Same website</span>
+                <span class="web-build-meta">Live site · 3 screens</span>
               </div>
 
               <div class="web-build-body">
@@ -559,7 +620,7 @@
                     class="web-shot-btn"
                     type="button"
                     id="kilnMainShotBtn"
-                    data-web-lightbox="1"
+                    data-web-lightbox="3"
                     aria-label="Open Kiln & Loom website screenshot full size"
                   >
                     <img
@@ -613,13 +674,13 @@
 
                   <div class="web-media-foot">
                     <span class="web-media-caption" id="kilnCaption">Storefront homepage with featured bed cards, USD/ZAR currency switch, and 3D Room Studio entry</span>
-                    <button class="text-action" type="button" id="kilnZoomBtn" data-web-lightbox="1">Open full size ↗</button>
+                    <button class="text-action" type="button" id="kilnZoomBtn" data-web-lightbox="3">Open full size ↗</button>
                   </div>
                 </div>
 
                 <div class="web-build-info">
                   <div>
-                    <p class="web-build-type">Furniture &amp; bedding e-commerce concept</p>
+                    <p class="web-build-type">Furniture &amp; bedding e-commerce site</p>
                     <h3>Kiln &amp; Loom</h3>
                     <p class="web-build-desc">
                       Three views of the same furniture website: a warm architectural storefront,
@@ -634,8 +695,15 @@
                   </div>
 
                   <div class="web-build-actions">
-                    <span class="web-build-meta">Storefront + configurator + 3D visualizer</span>
-                    <button class="text-action" type="button" id="kilnFooterZoomBtn" data-web-lightbox="1">View screens ↗</button>
+                    <a
+                      class="btn btn-primary btn-sm"
+                      href="https://kiln-loom.muhammadokouya.workers.dev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visit live site ↗
+                    </a>
+                    <button class="text-action" type="button" id="kilnFooterZoomBtn" data-web-lightbox="3">View screens ↗</button>
                   </div>
                 </div>
               </div>
@@ -983,7 +1051,7 @@
                 <summary>What can I explore on this site?</summary>
                 <p>
                   Use the top navigation to jump straight into the interactive Academy Studio
-                  workspace (all 5 desktop screens), the Websites showcase (Maison Sillage
+                  workspace (all 5 desktop screens), the Websites showcase (the 3-screen Maison Sillage
                   perfume storefront and the 3-screen Kiln &amp; Loom beds site including its
                   3D room visualizer), or the Verification Lab (before/after SQL join check,
                   CSV queue reconciliation with Python logic and export, daily Operations Log
